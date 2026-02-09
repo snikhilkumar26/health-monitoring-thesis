@@ -1,161 +1,753 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Health Monitoring Thesis | Arduino & PLC</title>
+<!DOCTYPE html><!--[if IE]>  <html class="pdf24_ie"> <![endif]-->
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>
+		</title>
+		
+	<STYLE> 
+ .pdf24_ sup {
+	vertical-align: baseline;
+	position: relative;
+	top: -0.4em;
+}
+.pdf24_ sub {
+	vertical-align: baseline;
+	position: relative;
+	top: 0.4em;
+}
+.pdf24_ a:link {text-decoration:none;}
+.pdf24_ a:visited {text-decoration:none;}
+@media screen and (min-device-pixel-ratio:0), (-webkit-min-device-pixel-ratio:0), (min--moz-device-pixel-ratio: 0) {.pdf24_view{ font-size:10em; transform:scale(0.1); -moz-transform:scale(0.1); -webkit-transform:scale(0.1); -moz-transform-origin:top left; -webkit-transform-origin:top left; } }
+.pdf24_layer { }.pdf24_ie { font-size: 1pt; }
+.pdf24_ie body { font-size: 12em; }
+@media print{.pdf24_view {font-size:1em; transform:scale(1);}}
+.pdf24_grlink { position:relative;width:100%;height:100%;z-index:1000000; }
+.pdf24_01 {
+	position: absolute;
+	white-space: nowrap;
+}
+.pdf24_02 {
+	font-size: 1em;
+	line-height: 0.0em;
+	width: 51em;
+	height: 66em;
+	border-style: none;
+	display: block;
+	margin: 0em;
+}
 
-  <style>
-    * { box-sizing: border-box; }
+@supports(-ms-ime-align:auto) { .pdf24_02 {overflow: hidden;}}
+.pdf24_03 {
+	position: relative;
+}
+.pdf24_04 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(28.71458em,44.54167em,55.01204em,6.458333em);
+	width: 100%;
+}
+.pdf24_05 {
+	position: relative;
+	width: 51em;
+}
+.pdf24_06 {
+	height: 6.6em;
+}
+.pdf24_ie .pdf24_06 {
+	height: 66em;
+}
+@font-face {
+	font-family:"RJEGHO+Noto Sans Bold";
+	src:url("data:application/octet-stream;base64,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") format("woff");
+}
+.pdf24_07 {
+	font-size: 1.5em;
+	font-family: "RJEGHO+Noto Sans Bold";
+	color: #000000;
+}
+.pdf24_08 {
+	line-height: 1.362em;
+}
+.pdf24_09 {
+	letter-spacing: 0em;
+}
 
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: #eef2f7;
-      color: #1f2937;
-    }
+.pdf24_ie .pdf24_09 {
+	letter-spacing: 0px;
+}
+.pdf24_10 {
+	letter-spacing: -0.0006em;
+}
 
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
+.pdf24_ie .pdf24_10 {
+	letter-spacing: -0.0137px;
+}
+.pdf24_11 {
+	letter-spacing: -0.002em;
+}
 
-    /* Sidebar */
-    .sidebar {
-      width: 280px;
-      background: linear-gradient(180deg, #0f172a, #1e293b);
-      color: #ffffff;
-      padding: 20px;
-    }
+.pdf24_ie .pdf24_11 {
+	letter-spacing: -0.048px;
+}
+.pdf24_12 {
+	font-size: 1.125em;
+	font-family: "RJEGHO+Noto Sans Bold";
+	color: #000000;
+}
+.pdf24_13 {
+	letter-spacing: -0.0029em;
+}
 
-    .sidebar h2 {
-      font-size: 20px;
-      margin-bottom: 20px;
-      line-height: 1.3;
-    }
+.pdf24_ie .pdf24_13 {
+	letter-spacing: -0.0514px;
+}
+@font-face {
+	font-family:"JUOSHO+Noto Sans Regular";
+	src:url("data:application/octet-stream;base64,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") format("woff");
+}
+.pdf24_14 {
+	font-size: 0.75em;
+	font-family: "JUOSHO+Noto Sans Regular";
+	color: #000000;
+}
+.pdf24_15 {
+	letter-spacing: -0.0005em;
+}
 
-    .sidebar button {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #cbd5f5;
-      text-align: left;
-      padding: 10px 8px;
-      font-size: 15px;
-      cursor: pointer;
-      border-radius: 6px;
-    }
+.pdf24_ie .pdf24_15 {
+	letter-spacing: -0.0062px;
+}
+.pdf24_16 {
+	letter-spacing: -0.0008em;
+}
 
-    .sidebar button:hover {
-      background: rgba(255,255,255,0.1);
-      color: #ffffff;
-    }
+.pdf24_ie .pdf24_16 {
+	letter-spacing: -0.0099px;
+}
+.pdf24_17 {
+	letter-spacing: -0.0021em;
+}
 
-    /* Main content */
-    .content-area {
-      flex: 1;
-      padding: 40px;
-      background: #f8fafc;
-    }
+.pdf24_ie .pdf24_17 {
+	letter-spacing: -0.0256px;
+}
+.pdf24_18 {
+	letter-spacing: -0.001em;
+}
 
-    .card {
-      background: #ffffff;
-      padding: 28px 32px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      max-width: 900px;
-    }
+.pdf24_ie .pdf24_18 {
+	letter-spacing: -0.012px;
+}
+.pdf24_19 {
+	letter-spacing: -0.0014em;
+}
 
-    .card h1 {
-      margin-top: 0;
-    }
+.pdf24_ie .pdf24_19 {
+	letter-spacing: -0.0171px;
+}
+.pdf24_20 {
+	letter-spacing: -0.0011em;
+}
 
-    .card h3 {
-      margin-top: 24px;
-      color: #1d4ed8;
-    }
+.pdf24_ie .pdf24_20 {
+	letter-spacing: -0.0126px;
+}
+.pdf24_21 {
+	letter-spacing: -0.0022em;
+}
 
-    ul { margin-left: 20px; }
+.pdf24_ie .pdf24_21 {
+	letter-spacing: -0.0263px;
+}
+.pdf24_22 {
+	letter-spacing: -0.0044em;
+}
 
-    footer {
-      margin-top: 30px;
-      font-size: 14px;
-      color: #6b7280;
-    }
+.pdf24_ie .pdf24_22 {
+	letter-spacing: -0.0533px;
+}
+.pdf24_23 {
+	letter-spacing: -0.0057em;
+}
 
-    @media (max-width: 900px) {
-      .layout { flex-direction: column; }
-      .sidebar { width: 100%; }
-    }
-  </style>
+.pdf24_ie .pdf24_23 {
+	letter-spacing: -0.1029px;
+}
+.pdf24_24 {
+	letter-spacing: -0.0032em;
+}
+
+.pdf24_ie .pdf24_24 {
+	letter-spacing: -0.038px;
+}
+.pdf24_25 {
+	letter-spacing: -0.0067em;
+}
+
+.pdf24_ie .pdf24_25 {
+	letter-spacing: -0.12px;
+}
+.pdf24_26 {
+	letter-spacing: -0.0017em;
+}
+
+.pdf24_ie .pdf24_26 {
+	letter-spacing: -0.02px;
+}
+.pdf24_27 {
+	letter-spacing: -0.0053em;
+}
+
+.pdf24_ie .pdf24_27 {
+	letter-spacing: -0.064px;
+}
+.pdf24_28 {
+	letter-spacing: -0.0031em;
+}
+
+.pdf24_ie .pdf24_28 {
+	letter-spacing: -0.0369px;
+}
+.pdf24_29 {
+	letter-spacing: -0.0013em;
+}
+
+.pdf24_ie .pdf24_29 {
+	letter-spacing: -0.0155px;
+}
+@font-face {
+	font-family:"MCQTUV+Noto Sans CJK JP";
+	src:url("data:application/octet-stream;base64,d09GRgABAAAAAARwAAoAAAAABqgAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAAA9AAAAE0AAABkgqB+fWNtYXAAAAFEAAAATAAAAMjJ/8u8Z2x5ZgAAAZAAAADYAAABSdYMVVdoZWFkAAACaAAAAC8AAAA2LluuPGhoZWEAAAKYAAAAHAAAACQGKwR6aG10eAAAArQAAAAMAAAADAooAEtsb2NhAAACwAAAABAAAAAQAAACYm1heHAAAALQAAAAHwAAACAHAREfbmFtZQAAAvAAAAFxAAACyot7cCNwb3N0AAAEZAAAAAwAAAAgAAMAAHjaY2Bmvsw4gYGVgYOpiymCgYHBG0IzxjEYMboyMDBxszJgB+7+/u4MDoqTFKcwpTL0MzCwdDAqAIUZQXJM8kx3gZQCAxuIBwAhkwoWAAAAeNpjYGBgYWBgYAZiFQZGBhAIAvJArAYgzQGk1wFV6AFpNiDNyMCkOElxyv//DAwwGgzYwJAJrI+2qqWAJBMQAgFIBVgVkAcAb1AbPHjafY8xSwNBEIW/20Nimx9gQA+iJKBg2lSxTykhnUXadHZJpZ2FoL2l2Nik9lLF0kAEBYVT0P8gFjmeTy5F0mRgdmffzOx8Q8AWOpsQU4JoYYUK+X1o+xyBK/iFDSj9OIxIuIwfwwmV/66FL4VLT9LQ15tu9UmTQy44UqpTTTVhmy67+RVV3zua6Mn6mJZrGjT14Z736Bj0pTs9K3NmQJ0aQ1rKNLP6bZgtOhyQaKwzvepF5/4jYd9qxdP3uDZoj3Kx3ipbXJ/n3j1exxfdmOBhPcUflyJoQHjaY2BkAIO9j26WxPPbfGVgZn4B4j9db2oEp5UZ+pmPMqUCuWwMTAxAHQBhWAtbAHjaY2BkYGBKZehnYGB+wQAEzEcZ0AEzAELJAq4CWAAAA+gAIwPoACgAAAAAAAAAOAAAAOEAAAFJeNpjYGRgYGAWYGBhYPgPhEwMIPCfgQFKywEAOJoENQB42pWRy07CQBSG/3IzsnBn3JG6lbRpgRYSdnZBUi7hvgcsdzqkFMLKl/A9jAufxqVP4CP4t4yYmLigzcx8c/7zn3OaArjBKxREj4K7eI+eBK54O3GSlJOcIluS0yigITmDWzxLzuIeL3QpqWtGdLxLTrDXp+Qk41+SU9CVnOQ0npSG5AwelDfJWTwqH02n0x8M8y0RCrU38neq49ZVt931Zvv1KPhH/Sc89ILdQvhqQTeMUnUuwonwD6qpG7ppVqqb0coT4dQ7ekywdNuyjWJUISpA/3KryaZut1GvteLqWiRqVDW3bRqWaYvxslxCEw466GOAIfJoQSDkUtHDCD52JAcu6jxdtNGFhxn2WFMNLvRelj1kp4DRBXN8xgr8IwbfEqqYx95JrByombGm8zRRob5hxRX9UdaU55HrVMHisrnbzC+eZ/iZ4NR/iS20P1/q8t6gVqPnd3bt7NSkV4tnN1nd4m4zZ8x6ZZS+AWLpey4AAAB42mNgZsALAAB9AAQ=") format("woff");
+}
+.pdf24_30 {
+	font-size: 0.75em;
+	font-family: "MCQTUV+Noto Sans CJK JP", "Times New Roman";
+	color: #000000;
+}
+.pdf24_31 {
+	line-height: 0.47em;
+}
+.pdf24_32 {
+	letter-spacing: -0.01em;
+}
+
+.pdf24_ie .pdf24_32 {
+	letter-spacing: -0.12px;
+}
+.pdf24_33 {
+	letter-spacing: -0.0038em;
+}
+
+.pdf24_ie .pdf24_33 {
+	letter-spacing: -0.046px;
+}
+.pdf24_34 {
+	letter-spacing: -0.0015em;
+}
+
+.pdf24_ie .pdf24_34 {
+	letter-spacing: -0.0185px;
+}
+.pdf24_35 {
+	letter-spacing: -0.0019em;
+}
+
+.pdf24_ie .pdf24_35 {
+	letter-spacing: -0.0229px;
+}
+.pdf24_36 {
+	letter-spacing: -0.0018em;
+}
+
+.pdf24_ie .pdf24_36 {
+	letter-spacing: -0.0218px;
+}
+.pdf24_37 {
+	font-size: 0.75em;
+	font-family: "JUOSHO+Noto Sans Regular";
+	color: #6E6E6E;
+}
+.pdf24_38 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(26.70458em,44.54167em,41.15917em,6.458333em);
+	width: 100%;
+}
+.pdf24_39 {
+	font-size: 0.75em;
+	font-family: "RJEGHO+Noto Sans Bold";
+	color: #000000;
+}
+.pdf24_40 {
+	letter-spacing: -0.0016em;
+}
+
+.pdf24_ie .pdf24_40 {
+	letter-spacing: -0.0197px;
+}
+.pdf24_41 {
+	letter-spacing: -0.129em;
+}
+
+.pdf24_ie .pdf24_41 {
+	letter-spacing: -1.548px;
+}
+.pdf24_42 {
+	letter-spacing: -0.0023em;
+}
+
+.pdf24_ie .pdf24_42 {
+	letter-spacing: -0.027px;
+}
+.pdf24_43 {
+	letter-spacing: -0.0009em;
+}
+
+.pdf24_ie .pdf24_43 {
+	letter-spacing: -0.0112px;
+}
+.pdf24_44 {
+	letter-spacing: -0.0026em;
+}
+
+.pdf24_ie .pdf24_44 {
+	letter-spacing: -0.0313px;
+}
+.pdf24_45 {
+	font-size: 0.877441em;
+	font-family: "RJEGHO+Noto Sans Bold";
+	color: #000000;
+}
+.pdf24_46 {
+	letter-spacing: -0.0012em;
+}
+
+.pdf24_ie .pdf24_46 {
+	letter-spacing: -0.0145px;
+}
+.pdf24_47 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(8.333333em,44.54167em,41.08704em,6.458333em);
+	width: 100%;
+}
+.pdf24_48 {
+	letter-spacing: -0.0025em;
+}
+
+.pdf24_ie .pdf24_48 {
+	letter-spacing: -0.03px;
+}
+.pdf24_49 {
+	letter-spacing: -0.0035em;
+}
+
+.pdf24_ie .pdf24_49 {
+	letter-spacing: -0.0422px;
+}
+.pdf24_50 {
+	letter-spacing: -0.0063em;
+}
+
+.pdf24_ie .pdf24_50 {
+	letter-spacing: -0.076px;
+}
+.pdf24_51 {
+	letter-spacing: -0.0007em;
+}
+
+.pdf24_ie .pdf24_51 {
+	letter-spacing: -0.01px;
+}
+.pdf24_52 {
+	letter-spacing: -0.159em;
+}
+
+.pdf24_ie .pdf24_52 {
+	letter-spacing: -1.908px;
+}
+.pdf24_53 {
+	letter-spacing: -0.0028em;
+}
+
+.pdf24_ie .pdf24_53 {
+	letter-spacing: -0.0334px;
+}
+.pdf24_54 {
+	letter-spacing: -0.0033em;
+}
+
+.pdf24_ie .pdf24_54 {
+	letter-spacing: -0.04px;
+}
+.pdf24_55 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(22.3137em,44.54167em,59.85704em,6.458333em);
+	width: 100%;
+}
+.pdf24_56 {
+	letter-spacing: -0.004em;
+}
+
+.pdf24_ie .pdf24_56 {
+	letter-spacing: -0.048px;
+}
+.pdf24_57 {
+	letter-spacing: -0.0003em;
+}
+
+.pdf24_ie .pdf24_57 {
+	letter-spacing: -0.0035px;
+}
+.pdf24_58 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(31.66583em,44.54167em,53.42917em,6.458333em);
+	width: 100%;
+}
+.pdf24_59 {
+	letter-spacing: -0.0099em;
+}
+
+.pdf24_ie .pdf24_59 {
+	letter-spacing: -0.1384px;
+}
+.pdf24_60 {
+	letter-spacing: -0.0024em;
+}
+
+.pdf24_ie .pdf24_60 {
+	letter-spacing: -0.0285px;
+}
+@font-face {
+	font-family:"NDWPEB+Noto Sans Italic";
+	src:url("data:application/octet-stream;base64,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") format("woff");
+}
+.pdf24_61 {
+	font-size: 0.75em;
+	font-family: "NDWPEB+Noto Sans Italic";
+	color: #000000;
+}
+.pdf24_62 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(9.458333em,44.54167em,55.68792em,6.458333em);
+	width: 100%;
+}
+.pdf24_63 {
+	letter-spacing: -0.0002em;
+}
+
+.pdf24_ie .pdf24_63 {
+	letter-spacing: -0.003px;
+}
+.pdf24_64 {
+	letter-spacing: -0.0004em;
+}
+
+.pdf24_ie .pdf24_64 {
+	letter-spacing: -0.0043px;
+}
+.pdf24_65 {
+	letter-spacing: -0.0046em;
+}
+
+.pdf24_ie .pdf24_65 {
+	letter-spacing: -0.055px;
+}
+.pdf24_66 {
+	position: absolute;
+	pointer-events: none;
+	clip: rect(16.57958em,44.54167em,16.72542em,6.458333em);
+	width: 100%;
+}
+.pdf24_67 {
+	letter-spacing: -0.02em;
+}
+
+.pdf24_ie .pdf24_67 {
+	letter-spacing: -0.24px;
+}
+
+ body > div {
+	box-shadow: 0 0 5px rgba(0,0,0,0.3) !important;
+	margin: 20px auto !important;
+}
+
+</STYLE> 
 </head>
-<body>
-
-<div class="layout">
-
-  <!-- Sidebar Navigation -->
-  <aside class="sidebar">
-    <h2>Health Monitoring<br>Arduino & PLC</h2>
-    <button onclick="load('abstract')">Abstract</button>
-    <button onclick="load('keywords')">Keywords</button>
-    <button onclick="load('intro')">Introduction</button>
-    <button onclick="load('literature')">Literature Review</button>
-    <button onclick="load('requirements')">System Requirements</button>
-    <button onclick="load('hardware')">Hardware Design</button>
-    <button onclick="load('software')">Software Architecture</button>
-    <button onclick="load('communication')">Communication</button>
-    <button onclick="load('testing')">Testing & Evaluation</button>
-    <button onclick="load('results')">Results</button>
-    <button onclick="load('ethics')">Ethics & Safety</button>
-    <button onclick="load('conclusion')">Conclusion</button>
-  </aside>
-
-  <!-- Main Content -->
-  <main class="content-area">
-    <div class="card" id="content">
-      <h1>Design and Implementation of a Health Monitoring Application</h1>
-      <p><strong>Using Arduino-based Sensors Integrated with PLC</strong></p>
-      <p>Select a section from the left to view thesis content.</p>
-    </div>
-
-    <footer>
-      © Health Monitoring Thesis | Arduino & PLC
-    </footer>
-  </main>
-
-</div>
-
-<script>
-  const sections = {
-    abstract: `<h3>Abstract</h3><p>This thesis presents the design, implementation, and evaluation of a health monitoring system using Arduino-based sensor nodes integrated with a PLC. The system provides reliable local processing, alarming, and visualization through mobile and SCADA systems.</p>`,
-
-    keywords: `<h3>Keywords</h3><p>Health monitoring, Arduino, PLC, Modbus, MQTT, ECG, SpO₂, wearable sensors, mobile app, SCADA, IoT</p>`,
-
-    intro: `<h3>Introduction</h3><p>The project addresses the lack of reliability in consumer IoT health devices by combining Arduino flexibility with PLC robustness for real-time monitoring and local alarms.</p>`,
-
-    literature: `<h3>Literature Review</h3><p>Review of Arduino-based monitoring systems, PLC-based industrial solutions, and communication protocols such as Modbus, MQTT, and OPC-UA.</p>`,
-
-    requirements: `<h3>System Requirements</h3><ul><li>Heart rate, SpO₂, temperature monitoring</li><li>PLC-based alarms</li><li>Mobile visualization</li></ul>`,
-
-    hardware: `<h3>Hardware Design</h3><ul><li>Arduino Nano / ESP32</li><li>MAX30102 Pulse & SpO₂ sensor</li><li>DS18B20 / LM35</li><li>Compact PLC</li></ul>`,
-
-    software: `<h3>Software Architecture</h3><p>Arduino handles sensing and processing, PLC manages alarms and logging, mobile app displays data.</p>`,
-
-    communication: `<h3>Communication & Integration</h3><ul><li>Modbus RTU / TCP</li><li>MQTT</li><li>OPC-UA (optional)</li></ul>`,
-
-    testing: `<h3>Testing & Evaluation</h3><p>Functional, performance, and reliability testing with comparison against medical reference devices.</p>`,
-
-    results: `<h3>Results & Discussion</h3><p>System achieved acceptable accuracy for screening and maintained alarm reliability during network failures.</p>`,
-
-    ethics: `<h3>Ethical & Safety Considerations</h3><p>System is not a certified medical device. Electrical isolation and data security are ensured.</p>`,
-
-    conclusion: `<h3>Conclusion & Future Work</h3><p>The project demonstrates a low-cost, reliable monitoring solution. Future work includes ML-based anomaly detection and multi-patient support.</p>`
-  };
-
-  function load(key) {
-    document.getElementById('content').innerHTML = sections[key];
-  }
-</script>
-
-</body>
+	<body>
+		<div id="page_0" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANW0lEQVR4nO3WUQ2AQAxEwZOCU2T1o+cFKeCipbmZ5EnYZNcCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAw+y9H0mSJNXV/f9gtIi4JEmSVFf3/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/ikzX0mSJNXV/f8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCwzb0mSJNXV/f9gtO4BS5IknVb3/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqPIBjFII8IWYE58AAAAASUVORK5CYIIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" alt="" class="pdf24_04" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:6.5em;top:7.1085em;"><span class="pdf24_07 pdf24_08 pdf24_09" style="word-spacing:0em;">Design and Implementation of a Health &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:9.3585em;"><span class="pdf24_07 pdf24_08 pdf24_10" style="word-spacing:0.0011em;">Monitoring Application Using Arduino-based &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:11.6085em;"><span class="pdf24_07 pdf24_08 pdf24_11" style="word-spacing:0.004em;">Sensors Integrated with PLC &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:14.8376em;"><span class="pdf24_12 pdf24_08 pdf24_13">Abstract &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:17.433em;"><span class="pdf24_14 pdf24_08 pdf24_15" style="word-spacing:0.026em;">This thesis presents the design, implementation, and evaluation of a health monitoring system that collects &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:18.558em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.3116em;">physiological signals using Arduino-based sensor nodes and integrates those measurements with an &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:19.683em;"><span class="pdf24_14 pdf24_08 pdf24_17" style="word-spacing:0.4593em;">industrial Programmable Logic Controller (PLC) to provide reliable local processing, alarming, and &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:20.808em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.082em;">supervisory control. The measurements are visualized in a mobile application (Android/iOS) and optionally &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:21.933em;"><span class="pdf24_14 pdf24_08 pdf24_19" style="word-spacing:0.0949em;">on an HMI/SCADA. The system demonstrates a low-cost, modular approach for remote and on-site health &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:23.058em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.3011em;">monitoring in small clinics, home-care, or industrial wellness programs. Key contributions include an &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:24.183em;"><span class="pdf24_14 pdf24_08 pdf24_21" style="word-spacing:0.3284em;">architecture combining microcontroller sensor acquisition with PLC-grade reliability, a communication &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:25.308em;"><span class="pdf24_14 pdf24_08 pdf24_13" style="word-spacing:0.3238em;">strategy (Modbus/TCP or MQTT via gateway), and experimental evaluation for accuracy, latency, and &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:26.433em;"><span class="pdf24_14 pdf24_08 pdf24_22">usability. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:30.1464em;"><span class="pdf24_12 pdf24_08 pdf24_23">Keywords &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:32.7418em;z-index:919;"><span class="pdf24_14 pdf24_08 pdf24_24" style="word-spacing:0.0063em;">Health monitoring, Arduino, PLC, Modbus, MQTT, ECG, SpO2, wearable sensors, mobile app, SCADA, IoT. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:36.4551em;"><span class="pdf24_12 pdf24_08 pdf24_25" style="word-spacing:0.0133em;">Table of Contents &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:39.0505em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0033em;">1. Introduction &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:40.1755em;"><span class="pdf24_14 pdf24_08 pdf24_27" style="word-spacing:0.0107em;">2. Literature Review &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:41.3005em;"><span class="pdf24_14 pdf24_08 pdf24_10" style="word-spacing:0.0013em;">3. System Requirements and Specifications &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:42.4255em;"><span class="pdf24_14 pdf24_08 pdf24_28" style="word-spacing:0.0062em;">4. Hardware Design &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:43.5505em;"><span class="pdf24_14 pdf24_08 pdf24_24" style="word-spacing:0.0063em;">5. Software Architecture &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:44.6755em;"><span class="pdf24_14 pdf24_08 pdf24_09">6. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:44.7096em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0026em;">Communication and Integration (Arduino </span><span class="pdf24_30 pdf24_31 pdf24_09" style="word-spacing:0.01em;">↔ </span><span class="pdf24_14 pdf24_08 pdf24_32" style="word-spacing:0.02em;">PLC </span><span class="pdf24_30 pdf24_31 pdf24_09" style="word-spacing:0.01em;">↔ </span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">Mobile App) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:45.8346em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">7. Implementation &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:46.9596em;"><span class="pdf24_14 pdf24_08 pdf24_33" style="word-spacing:0.0077em;">8. Testing and Evaluation &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:48.0846em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">9. Results and Discussion &nbsp;</span></div>
+					<div class="pdf24_01" style="left:7.746em;top:49.2096em;"><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.0031em;">10. Ethical, Safety, and Regulatory Considerations &nbsp;</span></div>
+					<div class="pdf24_01" style="left:7.746em;top:50.3346em;"><span class="pdf24_14 pdf24_08 pdf24_35" style="word-spacing:0.0038em;">11. Conclusion and Future Work &nbsp;</span></div>
+					<div class="pdf24_01" style="left:7.746em;top:51.4596em;"><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0037em;">12. References &nbsp;</span></div>
+					<div class="pdf24_01" style="left:7.746em;top:52.5846em;"><span class="pdf24_14 pdf24_08 pdf24_17" style="word-spacing:0.0042em;">13. Appendices (Schematics, Code, Test Data) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">1</span></div>
+				</div>
+			</div>
+		</div>
+		<div id="page_1" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANSElEQVR4nO3WQQ3AMAwAsUIZfwJ5JFwGZWWRaK0tHYdbCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBrZeYnSZKkvqb/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADoFRGPJEmS+pr+P/i1qnolSZLU1/T/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwog0/d0Qt7BgtHgAAAABJRU5ErkJgggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="" class="pdf24_38" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:6.5em;top:6.0776em;"><span class="pdf24_12 pdf24_08 pdf24_26" style="word-spacing:0.0033em;">1. Introduction &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:8.673em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_29" style="word-spacing:0.002em;">Problem statement: </span><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0036em;">Provide reliable, real-time physiological monitoring that is low-cost and &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:9.798em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.0023em;">integrates with industrial control environments. Many small healthcare setups and industrial &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:10.923em;"><span class="pdf24_14 pdf24_08 pdf24_11" style="word-spacing:0.0041em;">wellness programs require robust alarming and local control that typical consumer IoT devices do &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:12.048em;"><span class="pdf24_14 pdf24_08 pdf24_22" style="word-spacing:0.0089em;">not provide. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:13.173em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:0em;">Motivation: </span><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0034em;">PLCs are robust and widely used in industrial environments; combining Arduino for &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:14.298em;"><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.0029em;">sensor interfacing with PLCs can provide a resilient, maintainable system. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:15.423em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09">Objectives: &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:16.548em;"><span class="pdf24_14 pdf24_08 pdf24_40" style="word-spacing:0.0033em;">• Design sensor nodes using Arduino-compatible microcontrollers to measure key vitals (heart rate, &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:17.673em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0033em;">SpO2, body temperature, optional ECG and motion). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:18.798em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0033em;">• Integrate sensor nodes with a PLC using standard industrial protocols (digital I/O, analog signals, &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:19.923em;z-index:660;"><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0036em;">Modbus RTU/TC</span><span class="pdf24_14 pdf24_08 pdf24_41">P</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">, </span><span class="pdf24_14 pdf24_08 pdf24_09">o</span><span class="pdf24_14 pdf24_08 pdf24_11" style="word-spacing:0.004em;">r via a gateway). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:21.048em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">• Develop ladder logic in the PLC for local alarming, logging, and supervisory control. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:22.173em;"><span class="pdf24_14 pdf24_08 pdf24_10" style="word-spacing:0.0013em;">• Create a mobile application to visualize data, receive alerts and query historical logs. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:23.298em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0034em;">• Validate system performance (accuracy vs medical-grade sensors, latency, reliability) in lab &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:24.423em;"><span class="pdf24_14 pdf24_08 pdf24_09">conditions. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:28.1364em;"><span class="pdf24_12 pdf24_08 pdf24_27" style="word-spacing:0.0107em;">2. Literature Review &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:30.7318em;"><span class="pdf24_14 pdf24_08 pdf24_42" style="word-spacing:0.1195em;">Provide a structured summary of prior work in the following areas: - Wearable and Arduino-based health &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:31.8568em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.1615em;">monitoring projects (typical sensors, signal processing techniques). - PLC-based monitoring systems and &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:32.9818em;"><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.1459em;">industrial health/safety instrumentation. - Communication protocols for integrating microcontrollers with &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:34.1068em;z-index:1302;"><span class="pdf24_14 pdf24_08 pdf24_44" style="word-spacing:0.0952em;">PLCs (digital/analog I/O, Modbus, OPC-UA, MQTT gateways). - Mobile health apps and architectures (REST, &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:35.2318em;"><span class="pdf24_14 pdf24_08 pdf24_35" style="word-spacing:0.0038em;">WebSockets, push notifications, HIPAA considerations where applicable). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:37.6068em;"><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.319em;">Present critical analysis: strengths/limitations of Arduino-only vs PLC-integrated approaches, and why &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:38.7318em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0015em;">combination is appropriate for targeted use-cases. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:42.4451em;"><span class="pdf24_12 pdf24_08 pdf24_10" style="word-spacing:0.0012em;">3. System Requirements and Specifications &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:45.0493em;"><span class="pdf24_45 pdf24_08 pdf24_11" style="word-spacing:0.004em;">Functional requirements &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:47.2343em;"><span class="pdf24_14 pdf24_08 pdf24_19" style="word-spacing:0.0029em;">• Continuous measurement of: heart rate (from pulse sensor), blood oxygen saturation (SpO2), body &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:48.3593em;"><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0036em;">temperature, and optional single-lead ECG. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:49.4843em;"><span class="pdf24_14 pdf24_08 pdf24_11" style="word-spacing:0.0041em;">• Local alarming by PLC when thresholds exceeded (visual/audible). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:50.6093em;"><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0017em;">• Mobile app displays current values, trends (last 24/72 hours), and receives push notifications. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:51.7343em;"><span class="pdf24_14 pdf24_08 pdf24_46" style="word-spacing:0.0024em;">• Data logging on PLC (or gateway) and cloud option. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:53.7456em;"><span class="pdf24_45 pdf24_08 pdf24_26" style="word-spacing:0.0033em;">Non-functional requirements &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:55.9305em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0026em;">• Reliability: PLC must handle alarms even if network/cloud is down. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:57.0555em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• Latency: critical alerts within 5 seconds end-to-end. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:58.1805em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">• Accuracy: within clinically acceptable margins for screening (specify sensor tolerances). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">2</span></div>
+				</div>
+			</div>
+		</div>
+		<div id="page_2" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANRUlEQVR4nO3WwQkAIBADQUuz7zwsTW3CO4QZ2BICGQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAkm2JEmS6ur+fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAQ0mmJEmS6ur+f/C1O6IlSZKkurr/HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANDogIlmNFOugwgAAAABJRU5ErkJgggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="" class="pdf24_47" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:8.523em;top:6.0518em;"><span class="pdf24_14 pdf24_08 pdf24_40" style="word-spacing:0.0032em;">• Security: authentication between PLC/gateway and mobile app; HTTPS/MQTTs recommended. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:9.7651em;"><span class="pdf24_12 pdf24_08 pdf24_28" style="word-spacing:0.0062em;">4. Hardware Design &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:12.3694em;"><span class="pdf24_45 pdf24_08 pdf24_09" style="word-spacing:0em;">Components (suggested) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:14.5543em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:-0.0001em;">Sensor node: </span><span class="pdf24_14 pdf24_08 pdf24_48" style="word-spacing:0.005em;">Arduino Nano / Pro Mini / ESP32 (if Wi-Fi required) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:15.6793em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• Pulse/SpO2 sensor (e.g., MAX30102 or equivalent) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:16.8043em;"><span class="pdf24_14 pdf24_08 pdf24_49" style="word-spacing:0.007em;">• Temperature sensor (e.g., DS18B20 or LM35) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:17.9293em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">• Single-lead ECG front-end (optional) (e.g., AD8232) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:19.0543em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">• Accelerometer (for motion artifacts e.g., ADXL345) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:20.1793em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_50" style="word-spacing:0.0116em;">PLC: </span><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0018em;">Compact PLC with Ethernet and analog/digital I/O (e.g., Siemens S7-1200, Allen-Bradley &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:21.3043em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0025em;">MicroLogix, Delta/Schneider compact PLC) — choose based on budget and lab availability. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:22.4293em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_29" style="word-spacing:0.0027em;">Gateway / Interface: </span><span class="pdf24_14 pdf24_08 pdf24_19" style="word-spacing:0.0029em;">If PLC does not natively speak the microcontroller's transport, use an &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:23.5543em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0017em;">industrial gateway or an edge computer (Raspberry Pi, industrial IoT gateway) to translate between &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:24.6793em;z-index:684;"><span class="pdf24_14 pdf24_08 pdf24_15" style="word-spacing:0.0011em;">MQTT/HTTP and Modbus/TC</span><span class="pdf24_14 pdf24_08 pdf24_41">P</span><span class="pdf24_14 pdf24_08 pdf24_41">. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:25.8043em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_15" style="word-spacing:0.001em;">Power supplies, signal conditioning, isolation: </span><span class="pdf24_14 pdf24_08 pdf24_10" style="word-spacing:0.0012em;">Use medical-grade isolation for any sensor that &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:26.9293em;"><span class="pdf24_14 pdf24_08 pdf24_17" style="word-spacing:0.0041em;">contacts humans; ensure proper filtering and safety. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:28.9406em;"><span class="pdf24_45 pdf24_08 pdf24_51" style="word-spacing:0.0014em;">Electrical interfacing strategies &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:31.1255em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">1. </span><span class="pdf24_39 pdf24_08 pdf24_17" style="word-spacing:0.0039em;">Analog to PLC: </span><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.0031em;">Arduino outputs analog voltages (0-10V or 4-20mA via DAC or amplifier) to PLC &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:32.2505em;"><span class="pdf24_14 pdf24_08 pdf24_15" style="word-spacing:0.001em;">analog input channels after proper scaling and isolation. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:33.3755em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">2. </span><span class="pdf24_39 pdf24_08 pdf24_20" style="word-spacing:0.0019em;">Digital/Serial to PLC: </span><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0036em;">Use Modbus RTU over RS485 or Modbus/TCP over Ethernet. Arduino (or &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:34.5005em;z-index:1086;"><span class="pdf24_14 pdf24_08 pdf24_51" style="word-spacing:0.0013em;">ESP32) can be fitted with RS485 transceive</span><span class="pdf24_14 pdf24_08 pdf24_52">r</span><span class="pdf24_14 pdf24_08 pdf24_52">. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:35.6255em;"><span class="pdf24_14 pdf24_08 pdf24_09">3. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:35.6596em;"><span class="pdf24_39 pdf24_08 pdf24_53" style="word-spacing:0.0051em;">Gateway Approach: </span><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0017em;">Arduino sends sensor data via MQTT/HTTP to gateway </span><span class="pdf24_30 pdf24_31 pdf24_09" style="word-spacing:0.01em;">→ </span><span class="pdf24_14 pdf24_08 pdf24_54" style="word-spacing:0.0067em;">gateway maps to PLC &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:36.7846em;"><span class="pdf24_14 pdf24_08 pdf24_35" style="word-spacing:0.0038em;">registers using Modbus/TCP or OPC UA. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:38.6596em;"><span class="pdf24_14 pdf24_08 pdf24_40" style="word-spacing:0.0032em;">Provide wiring diagrams and pinouts in the Appendix. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:42.373em;"><span class="pdf24_12 pdf24_08 pdf24_24" style="word-spacing:0.0063em;">5. Software Architecture &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:44.9772em;"><span class="pdf24_45 pdf24_08 pdf24_46" style="word-spacing:0.0024em;">On Arduino (sensor node) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:47.1621em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• Drivers for sensors (I2C/SPI/ADC) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:48.2871em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0026em;">• Signal conditioning: filtering (low-pass, band-pass), moving average, baseline wander removal for &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:49.4121em;"><span class="pdf24_14 pdf24_08 pdf24_25">ECG. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:50.5371em;"><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0017em;">• Algorithmic modules: heart rate detection (peak detection), SpO2 calculation (AC/DC ratio), &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:51.6621em;"><span class="pdf24_14 pdf24_08 pdf24_49" style="word-spacing:0.0071em;">temperature readout. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:52.7871em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0016em;">• Communication module: Modbus RTU over RS485 or MQTT client (if ESP32) to publish measured &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:53.9121em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">values and health flags. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:55.9235em;"><span class="pdf24_45 pdf24_08 pdf24_54" style="word-spacing:0.0067em;">PLC logic &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:58.1084em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.0019em;">• Input mapping: map incoming sensor values to PLC registers. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">3</span></div>
+				</div>
+			</div>
+		</div>
+		<div id="page_3" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANXklEQVR4nO3WUQnAQAxEwZNSZ5VWGfm4eKmUth4KCcfNwJOwsGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0y85QkSVJd3f8PlvaN6JIkSVJd3f8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAnUXEIUmSpLq6/x8sLTNvSZIk1dX9/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+GXO+UiSJKmu7v8HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwLZerooXMHRMlPAAAAAASUVORK5CYIIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" alt="" class="pdf24_55" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:8.523em;top:6.0518em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• Scaling blocks: convert ADC/analog values to engineering units. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:7.1768em;"><span class="pdf24_14 pdf24_08 pdf24_19" style="word-spacing:0.0029em;">• Alarm logic: compare values with thresholds, send local alarm and set priority. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:8.3018em;"><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.0031em;">• Logging: ring buffer of recent values on PLC memory or send to gateway/SCADA. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:9.4268em;"><span class="pdf24_14 pdf24_08 pdf24_40" style="word-spacing:0.0032em;">• HMI: display current values, alarms, acknowledge functionality. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:11.4381em;"><span class="pdf24_45 pdf24_08 pdf24_09" style="word-spacing:0em;">Mobile App / Backend &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:13.623em;"><span class="pdf24_14 pdf24_08 pdf24_51" style="word-spacing:0.0015em;">• Backend server (optional) to store historical data, expose REST API to the app. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:14.748em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.0021em;">• App features: real-time dashboard, trend charts, alarm notifications, user authentication, simple &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:15.873em;"><span class="pdf24_14 pdf24_08 pdf24_19" style="word-spacing:0.0029em;">patient profiles. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:16.998em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0035em;">• Communication: server can subscribe to MQTT topics or poll PLC/gateway. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:18.9071em;"><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.1106em;">Architecture diagram should be included showing sensor nodes </span><span class="pdf24_30 pdf24_31 pdf24_09" style="word-spacing:0.117em;">→ </span><span class="pdf24_14 pdf24_08 pdf24_56" style="word-spacing:0.115em;">gateway/PLC </span><span class="pdf24_30 pdf24_31 pdf24_09" style="word-spacing:0.117em;">→ </span><span class="pdf24_14 pdf24_08 pdf24_48" style="word-spacing:0.112em;">HMI/SCADA </span><span class="pdf24_30 pdf24_31 pdf24_09" style="word-spacing:0.117em;">→ </span><span class="pdf24_14 pdf24_08 pdf24_09">mobile &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:20.0321em;"><span class="pdf24_14 pdf24_08 pdf24_09">app/cloud. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:23.7455em;"><span class="pdf24_12 pdf24_08 pdf24_16" style="word-spacing:0.0016em;">6. Communication and Integration &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:26.3497em;"><span class="pdf24_45 pdf24_08 pdf24_26" style="word-spacing:0.0035em;">Protocol selection rationale &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:28.5346em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_40" style="word-spacing:0.0026em;">Modbus RTU/TCP: </span><span class="pdf24_14 pdf24_08 pdf24_21" style="word-spacing:0.0043em;">industry standard, PLC-friendly; low overhead. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:29.6596em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_48" style="word-spacing:0.005em;">MQTT: </span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">modern publish/subscribe for mobile/cloud; good for mobile notifications. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:30.7846em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_21" style="word-spacing:0.004em;">OPC UA: </span><span class="pdf24_14 pdf24_08 pdf24_17" style="word-spacing:0.0043em;">if enterprise integration required. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:32.796em;"><span class="pdf24_45 pdf24_08 pdf24_18" style="word-spacing:0.0019em;">Data mapping and register plan &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:34.9809em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0025em;">Provide a mapping table: register addresses, data types, units, scaling factors, update rates, and alarm bits. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:38.6942em;"><span class="pdf24_12 pdf24_08 pdf24_09" style="word-spacing:0em;">7. Implementation &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:41.2985em;"><span class="pdf24_45 pdf24_08 pdf24_19" style="word-spacing:0.0029em;">Development steps &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:43.4834em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">1. Prototype sensor acquisition using Arduino on a bench; validate raw sensor outputs. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:44.6084em;"><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0017em;">2. Implement filtering and measurement algorithms; verify against reference instruments. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:45.7334em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0026em;">3. Implement communication stack (Modbus/MQTT) and test point-to-point with PLC or gateway. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:46.8584em;"><span class="pdf24_14 pdf24_08 pdf24_21" style="word-spacing:0.0044em;">4. Develop PLC program: scaling, alarms, logging. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:47.9834em;"><span class="pdf24_14 pdf24_08 pdf24_57" style="word-spacing:0.0006em;">5. Build mobile app UI and backend endpoints; integrate authentication and push notifications. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.175em;top:49.1084em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.0023em;">6. Integrate and perform system-level testing. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:51.1197em;"><span class="pdf24_45 pdf24_08 pdf24_10" style="word-spacing:0.0012em;">Example pseudo-code snippets (high-level) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:53.3046em;"><span class="pdf24_14 pdf24_08 pdf24_46" style="word-spacing:0.0024em;">• Arduino: sampling loop, compute heart rate and SpO2 every second, publish to Modbus register or &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:54.4296em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0025em;">MQTT topic. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:55.5546em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.0022em;">• PLC ladder: compare register values, set alarm coil, latch alarm, write to log. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:57.4296em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">(Place actual code in Appendix.) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">4</span></div>
+				</div>
+			</div>
+		</div>
+		<div id="page_4" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANZElEQVR4nO3WAQ2AMAxE0UmbE6QhpEtmjaloKbyXfAmX3BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHS11rolSZKUV/X/g9bOiC5JkiTlVf3/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOCfImJLkiQpr+r/B62dEU1JkiTlVf3/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA9ImJLkiQpr+r/B62dEU1JkiTlVf3/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPuMBgOphOy5McCYAAAAASUVORK5CYIIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" alt="" class="pdf24_58" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:6.5em;top:6.0776em;"><span class="pdf24_12 pdf24_08 pdf24_33" style="word-spacing:0.0077em;">8. Testing and Evaluation &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:8.6818em;"><span class="pdf24_45 pdf24_08 pdf24_59" style="word-spacing:0.0197em;">Test cases &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:10.8668em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:0em;">Functional tests: </span><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0035em;">sensor accuracy, end-to-end data delivery, alarm triggering, HMI/display &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:11.9918em;"><span class="pdf24_14 pdf24_08 pdf24_36">correctness. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:13.1168em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:0em;">Performance tests: </span><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0017em;">latency measurements from sensor sample to mobile notification. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:14.2418em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:0em;">Reliability tests: </span><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0016em;">network outage handling, PLC local alarms when gateway disconnected. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:16.2531em;"><span class="pdf24_45 pdf24_08 pdf24_20" style="word-spacing:0.0021em;">Validation methodology &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:18.438em;z-index:371;"><span class="pdf24_14 pdf24_08 pdf24_60" style="word-spacing:0.0047em;">• Compare Arduino sensor readings with reference medical devices (pulse oximete</span><span class="pdf24_14 pdf24_08 pdf24_52">r</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">, </span><span class="pdf24_14 pdf24_08 pdf24_09">d</span><span class="pdf24_14 pdf24_08 pdf24_09">igital &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:19.563em;z-index:449;"><span class="pdf24_14 pdf24_08 pdf24_09">thermomete</span><span class="pdf24_14 pdf24_08 pdf24_52">r</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">, </span><span class="pdf24_14 pdf24_08 pdf24_09">s</span><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0017em;">ingle-lead ECG if available). Use statistical metrics: mean erro</span><span class="pdf24_14 pdf24_08 pdf24_52">r</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">, </span><span class="pdf24_14 pdf24_08 pdf24_09">R</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">MSE, Bland-Altman &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:20.688em;"><span class="pdf24_14 pdf24_08 pdf24_09">analysis. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:21.813em;"><span class="pdf24_14 pdf24_08 pdf24_51" style="word-spacing:0.0015em;">• Usability testing for the mobile app with a small group of users; collect SUS score. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:23.8243em;"><span class="pdf24_45 pdf24_08 pdf24_26" style="word-spacing:0.0033em;">Metrics to report &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:26.0093em;"><span class="pdf24_14 pdf24_08 pdf24_17" style="word-spacing:0.0041em;">• Measurement accuracy (bias and standard deviation) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:27.1343em;"><span class="pdf24_14 pdf24_08 pdf24_15" style="word-spacing:0.0009em;">• System latency distribution (median, 95th percentile) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:28.2593em;"><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.003em;">• Uptime/reliability of PLC alarming &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:29.3843em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0034em;">• Power consumption (if battery-powered nodes) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:33.0976em;"><span class="pdf24_12 pdf24_08 pdf24_09" style="word-spacing:0em;">9. Results and Discussion &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:35.693em;"><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.058em;">Structure this chapter to present experimental results, tables, and figures: - Sensor accuracy tables against &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:36.818em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.3363em;">references. - Latency histograms and discussion about bottlenecks. - Case studies: alarm event and &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:37.943em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.08em;">handling sequence. - Limitations: motion artifacts on PPG, sensor placement variability, PLC I/O resolution &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:39.068em;"><span class="pdf24_14 pdf24_08 pdf24_36">constraints. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:42.7814em;"><span class="pdf24_12 pdf24_08 pdf24_34" style="word-spacing:0.003em;">10. Ethical, Safety, and Regulatory Considerations &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:45.3768em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_36" style="word-spacing:0.0032em;">Medical device regulations: </span><span class="pdf24_14 pdf24_08 pdf24_15" style="word-spacing:0.001em;">Clarify that the system is for monitoring/screening and </span><span class="pdf24_61 pdf24_08 pdf24_09" style="word-spacing:0em;">not </span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">a certified &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:46.5018em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">medical device unless proper certification is pursued. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:47.6268em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:0em;">Safety: </span><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0018em;">electrical isolation, use of medical-grade electrodes and components for ECG contacts, &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:48.7518em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">patient data privacy (encryption, authentication). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:49.8768em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• </span><span class="pdf24_39 pdf24_08 pdf24_09" style="word-spacing:0em;">Data privacy laws: </span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">if storing personal health data, discuss compliance (e.g., local equivalents to &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:51.0018em;"><span class="pdf24_14 pdf24_08 pdf24_11" style="word-spacing:0.0039em;">HIPAA/GDPR depending on deployment country). &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:54.7151em;"><span class="pdf24_12 pdf24_08 pdf24_35" style="word-spacing:0.0038em;">11. Conclusion and Future Work &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:57.3105em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0027em;">• Summarize achievements and how the project meets objectives. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">5</span></div>
+				</div>
+			</div>
+		</div>
+		<div id="page_5" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANYklEQVR4nO3WQQ3AMAwEwTANtACxuaWh0D7sRpqRFsJJNwYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAr0TEliRJUl3d/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBIRW5IkSXV1/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKJOZS5IkSXV1/z+42hnRlCRJUl3d/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/iMzlyRJkurq/n9wtTOiKUmSpLq6/x8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfPHaHytlY+lmsAAAAAElFTkSuQmCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" alt="" class="pdf24_62" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:8.523em;top:6.0518em;"><span class="pdf24_14 pdf24_08 pdf24_63" style="word-spacing:0.0005em;">• Possible extensions: multi-patient support, support for additional sensors, machine-learning-based &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:7.1768em;"><span class="pdf24_14 pdf24_08 pdf24_64" style="word-spacing:0.0007em;">anomaly detection, integration with hospital information systems via HL7. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:10.8901em;"><span class="pdf24_12 pdf24_08 pdf24_36" style="word-spacing:0.0036em;">12. References &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:13.4855em;"><span class="pdf24_14 pdf24_08 pdf24_36" style="word-spacing:0.0545em;">(Use appropriate academic references; below are placeholders you should replace with up-to-date sources) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:14.6105em;"><span class="pdf24_14 pdf24_08 pdf24_21" style="word-spacing:0.0085em;">1. Smith, J., &amp; Doe, A. (2019). Low-cost Arduino-based health monitoring systems: A review. </span><span class="pdf24_61 pdf24_08 pdf24_09" style="word-spacing:0.004em;">Journal of Medical &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:15.7355em;"><span class="pdf24_61 pdf24_08 pdf24_13">Devices</span><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0069em;">. 2. Brown, L. (2020). Integrating IoT devices with PLCs for industrial monitoring. </span><span class="pdf24_61 pdf24_08 pdf24_09" style="word-spacing:0.002em;">Industrial Automation &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:16.8605em;z-index:473;"><span class="pdf24_61 pdf24_08 pdf24_25">Review</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0.182em;">. 3. Mille</span><span class="pdf24_14 pdf24_08 pdf24_52">r</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0.182em;">, </span><span class="pdf24_14 pdf24_08 pdf24_09">R</span><span class="pdf24_14 pdf24_08 pdf24_34" style="word-spacing:0.186em;">., &amp; Patel, S. (2018). Pulse oximetry signal processing and artifact removal. </span><span class="pdf24_61 pdf24_08 pdf24_09">Biomedical &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:17.9855em;"><span class="pdf24_61 pdf24_08 pdf24_29" style="word-spacing:0.0027em;">Signal Processing</span><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0027em;">. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:21.6989em;"><span class="pdf24_12 pdf24_08 pdf24_09" style="word-spacing:0em;">13. Appendices &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:24.3031em;"><span class="pdf24_45 pdf24_08 pdf24_09" style="word-spacing:0em;">Appendix A — Electrical schematics &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:26.488em;"><span class="pdf24_14 pdf24_08 pdf24_40" style="word-spacing:0.0033em;">• Provide wiring diagrams for sensor node, RS485 transceiver to PLC, and analog conditioning circuits. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:28.4993em;"><span class="pdf24_45 pdf24_08 pdf24_10" style="word-spacing:0.0013em;">Appendix B — Sample Arduino code (annotated) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:30.6843em;"><span class="pdf24_14 pdf24_08 pdf24_57" style="word-spacing:0.0006em;">• Include code for sampling MAX30102, computing SpO2 and heart rate, publishing values via Modbus &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:31.8093em;z-index:828;"><span class="pdf24_14 pdf24_08 pdf24_59" style="word-spacing:0.0197em;">RTU or MQTT. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:33.8206em;"><span class="pdf24_45 pdf24_08 pdf24_19" style="word-spacing:0.0027em;">Appendix C — PLC register map and sample ladder logic screenshots &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:36.0055em;"><span class="pdf24_14 pdf24_08 pdf24_51" style="word-spacing:0.0015em;">• Show mapping of registers and a small snippet of ladder logic for alarm handling. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:38.0168em;"><span class="pdf24_45 pdf24_08 pdf24_54" style="word-spacing:0.0066em;">Appendix D — Test data and scripts &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:40.2018em;"><span class="pdf24_14 pdf24_08 pdf24_10" style="word-spacing:0.0011em;">• Include CSV of test runs, scripts used for analysis (Matlab/Python), and instructions to reproduce &nbsp;</span></div>
+					<div class="pdf24_01" style="left:9em;top:41.3268em;"><span class="pdf24_14 pdf24_08 pdf24_36">experiments. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:45.0401em;"><span class="pdf24_12 pdf24_08 pdf24_09" style="word-spacing:0em;">Suggested Timeline (6 months) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:47.6355em;"><span class="pdf24_14 pdf24_08 pdf24_65" style="word-spacing:0.0092em;">• Month 1: Literature review, requirements, hardware selection. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:48.7605em;"><span class="pdf24_14 pdf24_08 pdf24_18" style="word-spacing:0.002em;">• Month 2: Sensor prototyping and algorithms on Arduino. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:49.8855em;"><span class="pdf24_14 pdf24_08 pdf24_19" style="word-spacing:0.0027em;">• Month 3: PLC integration design and gateway implementation. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:51.0105em;"><span class="pdf24_14 pdf24_08 pdf24_10" style="word-spacing:0.0012em;">• Month 4: Mobile app backend and HMI development. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:52.1355em;"><span class="pdf24_14 pdf24_08 pdf24_46" style="word-spacing:0.0024em;">• Month 5: Integration testing and experiments. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:53.2605em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0017em;">• Month 6: Analysis, writing thesis, and final defense preparation. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">6</span></div>
+				</div>
+			</div>
+		</div>
+		<div id="page_6" class="pdf24_ pdf24_02">
+			<div class="pdf24_03">
+				<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAQgCAYAAAA5ebkOAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANMklEQVR4nO3WAQ0AMAgEMfxbenHMxUigTc7DVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiyVpSZIk/Wv6/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjoASOKkmrxollQAAAAAElFTkSuQmCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" alt="" class="pdf24_66" />
+			</div>
+			<div class="pdf24_view">
+				<div class="pdf24_05 pdf24_06">
+					<div class="pdf24_01" style="left:6.5em;top:6.0776em;"><span class="pdf24_12 pdf24_08 pdf24_18" style="word-spacing:0.002em;">Budget Estimate (example) &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:8.673em;"><span class="pdf24_14 pdf24_08 pdf24_16" style="word-spacing:0.0016em;">• Arduino Nano / ESP32 modules (x3): $30 &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:9.798em;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0em;">• Sensors (MAX30102, AD8232, DS18B20): $80 &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:10.923em;"><span class="pdf24_14 pdf24_08 pdf24_29" style="word-spacing:0.0026em;">• PLC (compact): $400 - $1500 depending on brand &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:12.048em;"><span class="pdf24_14 pdf24_08 pdf24_20" style="word-spacing:0.0022em;">• Gateway / Raspberry Pi: $50 &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:13.173em;"><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0034em;">• Misc (wires, electrodes, power supplies): $100 &nbsp;</span></div>
+					<div class="pdf24_01" style="left:8.523em;top:14.298em;"><span class="pdf24_14 pdf24_08 pdf24_23" style="word-spacing:0.0115em;">• Total (approx): $660 - $2350 &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:18.0114em;"><span class="pdf24_12 pdf24_08 pdf24_09" style="word-spacing:0em;">Final notes &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:20.6068em;z-index:285;"><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0.063em;">This document is a scaffold for a full thesis. For each chapte</span><span class="pdf24_14 pdf24_08 pdf24_52">r</span><span class="pdf24_14 pdf24_08 pdf24_09" style="word-spacing:0.063em;">, </span><span class="pdf24_14 pdf24_08 pdf24_67">e</span><span class="pdf24_14 pdf24_08 pdf24_26" style="word-spacing:0.0664em;">xpand literature citations, include diagrams &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:21.7318em;"><span class="pdf24_14 pdf24_08 pdf24_35" style="word-spacing:0.0539em;">and real code, and perform the experimental validation described. If you'd like, I can now: - Generate a full &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:22.8568em;"><span class="pdf24_14 pdf24_08 pdf24_48" style="word-spacing:0.1711em;">literature review draft with citations (please specify preferred citation style), - Produce the Arduino code &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:23.9818em;"><span class="pdf24_14 pdf24_08 pdf24_43" style="word-spacing:0.0018em;">template for the sensors you plan to use, - Create a sample PLC register map and ladder logic pseudocode, - &nbsp;</span></div>
+					<div class="pdf24_01" style="left:6.5em;top:25.1068em;"><span class="pdf24_14 pdf24_08 pdf24_15" style="word-spacing:0.001em;">Draft the mobile app API specification and simple UI mockups. &nbsp;</span></div>
+					<div class="pdf24_01" style="left:25.2855em;top:62.4893em;"><span class="pdf24_37 pdf24_08 pdf24_09">7</span></div>
+				</div>
+			</div>
+		</div>
+	</body>
 </html>
