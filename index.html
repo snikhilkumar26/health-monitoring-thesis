@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Monitoring Thesis | Arduino & PLC</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #eef2f7;
+      color: #1f2937;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, #0f172a, #1e293b);
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .sidebar button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #cbd5f5;
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .sidebar button:hover {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+    }
+
+    /* Main content */
+    .content-area {
+      flex: 1;
+      padding: 40px;
+      background: #f8fafc;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      max-width: 900px;
+    }
+
+    .card h1 {
+      margin-top: 0;
+    }
+
+    .card h3 {
+      margin-top: 24px;
+      color: #1d4ed8;
+    }
+
+    ul { margin-left: 20px; }
+
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <h2>Health Monitoring<br>Arduino & PLC</h2>
+    <button onclick="load('abstract')">Abstract</button>
+    <button onclick="load('keywords')">Keywords</button>
+    <button onclick="load('intro')">Introduction</button>
+    <button onclick="load('literature')">Literature Review</button>
+    <button onclick="load('requirements')">System Requirements</button>
+    <button onclick="load('hardware')">Hardware Design</button>
+    <button onclick="load('software')">Software Architecture</button>
+    <button onclick="load('communication')">Communication</button>
+    <button onclick="load('testing')">Testing & Evaluation</button>
+    <button onclick="load('results')">Results</button>
+    <button onclick="load('ethics')">Ethics & Safety</button>
+    <button onclick="load('conclusion')">Conclusion</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content-area">
+    <div class="card" id="content">
+      <h1>Design and Implementation of a Health Monitoring Application</h1>
+      <p><strong>Using Arduino-based Sensors Integrated with PLC</strong></p>
+      <p>Select a section from the left to view thesis content.</p>
+    </div>
+
+    <footer>
+      © Health Monitoring Thesis | Arduino & PLC
+    </footer>
+  </main>
+
+</div>
+
+<script>
+  const sections = {
+    abstract: `<h3>Abstract</h3><p>This thesis presents the design, implementation, and evaluation of a health monitoring system using Arduino-based sensor nodes integrated with a PLC. The system provides reliable local processing, alarming, and visualization through mobile and SCADA systems.</p>`,
+
+    keywords: `<h3>Keywords</h3><p>Health monitoring, Arduino, PLC, Modbus, MQTT, ECG, SpO₂, wearable sensors, mobile app, SCADA, IoT</p>`,
+
+    intro: `<h3>Introduction</h3><p>The project addresses the lack of reliability in consumer IoT health devices by combining Arduino flexibility with PLC robustness for real-time monitoring and local alarms.</p>`,
+
+    literature: `<h3>Literature Review</h3><p>Review of Arduino-based monitoring systems, PLC-based industrial solutions, and communication protocols such as Modbus, MQTT, and OPC-UA.</p>`,
+
+    requirements: `<h3>System Requirements</h3><ul><li>Heart rate, SpO₂, temperature monitoring</li><li>PLC-based alarms</li><li>Mobile visualization</li></ul>`,
+
+    hardware: `<h3>Hardware Design</h3><ul><li>Arduino Nano / ESP32</li><li>MAX30102 Pulse & SpO₂ sensor</li><li>DS18B20 / LM35</li><li>Compact PLC</li></ul>`,
+
+    software: `<h3>Software Architecture</h3><p>Arduino handles sensing and processing, PLC manages alarms and logging, mobile app displays data.</p>`,
+
+    communication: `<h3>Communication & Integration</h3><ul><li>Modbus RTU / TCP</li><li>MQTT</li><li>OPC-UA (optional)</li></ul>`,
+
+    testing: `<h3>Testing & Evaluation</h3><p>Functional, performance, and reliability testing with comparison against medical reference devices.</p>`,
+
+    results: `<h3>Results & Discussion</h3><p>System achieved acceptable accuracy for screening and maintained alarm reliability during network failures.</p>`,
+
+    ethics: `<h3>Ethical & Safety Considerations</h3><p>System is not a certified medical device. Electrical isolation and data security are ensured.</p>`,
+
+    conclusion: `<h3>Conclusion & Future Work</h3><p>The project demonstrates a low-cost, reliable monitoring solution. Future work includes ML-based anomaly detection and multi-patient support.</p>`
+  };
+
+  function load(key) {
+    document.getElementById('content').innerHTML = sections[key];
+  }
+</script>
+
+</body>
+</html>
